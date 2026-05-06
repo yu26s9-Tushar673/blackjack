@@ -24,7 +24,7 @@ public class Deck
         Collections.shuffle(cards);
     }
 
-    public Card deal(){
+    public Card dealFrom(){
         // deal the top card (if there are any cards left
         if(!cards.isEmpty()){
             return cards.remove(0);

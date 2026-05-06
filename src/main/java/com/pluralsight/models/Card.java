@@ -28,19 +28,11 @@ public class Card
 
     public int getPointValue() {
         if (isFaceUp) {
-            if (this.getValue().equals("1"))  {   return 1;   }
-            if (this.getValue().equals("2"))  {   return 2;   }
-            if (this.getValue().equals("3"))  {   return 3;   }
-            if (this.getValue().equals("4"))  {   return 4;   }
-            if (this.getValue().equals("5"))  {   return 5;   }
-            if (this.getValue().equals("6"))  {   return 6;   }
-            if (this.getValue().equals("7"))  {   return 7;   }
-            if (this.getValue().equals("8"))  {   return 8;   }
-            if (this.getValue().equals("9"))  {   return 9;   }
-            if (this.getValue().equalsIgnoreCase("J")
-                    || this.getValue().equalsIgnoreCase("K")
-                    || this.getValue().equalsIgnoreCase("Q"))  { return 10;  }
-            if (this.getValue().equalsIgnoreCase("A"))  {return  11;  }
+            return switch (this.value) {
+                case "A" -> 11;
+                case "J", "Q", "K" -> 10;
+                default -> Integer.parseInt(this.value);
+            };
         }
         return 0;
     }

@@ -4,13 +4,21 @@ import java.util.ArrayList;
 
 public class Hand
 {
-    private static ArrayList<Card> cards;
+    private ArrayList<Card> cards = new ArrayList<>();;
+    private String nameOfHand;
 
     public Hand() {
-        cards = new ArrayList<>();
+
+    }
+    public String getNameOfHand() {
+        return nameOfHand;
     }
 
-    public void deal(Card card)
+    public void setNameOfHand(String nameOfHand) {
+        this.nameOfHand = nameOfHand;
+    }
+
+    public void dealInto(Card card)
     {   cards.add(card);   }
 
     public int getSize()
@@ -20,9 +28,13 @@ public class Hand
         int val = 0;
 
         for (Card card: cards) {
-            card.flip();
-            val += card.getPointValue();
-            card.flip();
+            if (card.isFaceUp()){
+                val += card.getPointValue();
+            } else {
+                card.flip();
+                val += card.getPointValue();
+                card.flip();
+            }
         }
         return val;
     }
